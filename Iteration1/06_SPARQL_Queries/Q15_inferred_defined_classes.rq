@@ -1,0 +1,9 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+# Inference-dependent: membership in the two defined (equivalentClass) classes is never stored.
+SELECT ?definedClass (COUNT(DISTINCT ?accident) AS ?inferredMembers)
+WHERE {
+  VALUES ?definedClass { sc:LandingIMCAccident sc:HumanFactorAccident }
+  ?accident a ?definedClass .
+}
+GROUP BY ?definedClass

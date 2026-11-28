@@ -1,0 +1,12 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+# Inference-dependent: sc:suggestsPrecaution is derived by a 3-step property chain.
+SELECT ?ntsbId ?precautionText ?sourceUrl
+WHERE {
+  ?accident sc:ntsbId ?ntsbId ;
+            sc:suggestsPrecaution ?precaution .
+  ?precaution sc:precautionText ?precautionText ;
+              sc:precautionSourceUrl ?sourceUrl .
+}
+ORDER BY ?ntsbId
+LIMIT 50

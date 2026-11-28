@@ -1,0 +1,36 @@
+{
+  "source_file": "final_reports_2016-23_cons_2024-12-24.csv",
+  "selection": "120 distinct ACC records with a non-empty probable cause; up to 20 landing+IMC records are reserved, remaining records are sampled by event year",
+  "random_seed": 14,
+  "records": 120,
+  "explicit_triples": 3977,
+  "event_years": {
+    "2016": 19,
+    "2017": 22,
+    "2018": 22,
+    "2019": 22,
+    "2022": 17,
+    "2023": 18
+  },
+  "flight_phases": {
+    "Approach": 9,
+    "Enroute": 23,
+    "Initial Climb": 9,
+    "Landing": 54,
+    "Maneuvering": 10,
+    "Standing": 1,
+    "Takeoff": 12,
+    "Taxi": 1,
+    "Unknown": 1
+  },
+  "weather_codes": {
+    "IMC": 21,
+    "VMC": 99
+  },
+  "cause_categories_reviewed": 101,
+  "precautions_loaded": 5,
+  "notes": [
+    "IMC/VMC is the available weather granularity; the CSV does not establish fog or a numeric visibility measurement.",
+    "Cause categories are a Claude draft from the NTSB probable-cause text and need team sign-off; precautions are general FAA guidance per category, not accident-specific."
+  ]
+}

@@ -1,0 +1,91 @@
+@prefix sc: <https://w3id.org/skycause/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sc: a owl:Ontology ;
+    rdfs:label "SkyCause aviation safety ontology" ;
+    rdfs:comment "A provenance-aware model for NTSB aviation event records, reviewed cause categories, and sourced precautions." .
+
+sc:Accident a owl:Class ; rdfs:label "Accident" .
+sc:Aircraft a owl:Class ; rdfs:label "Aircraft" .
+sc:Operator a owl:Class ; rdfs:label "Operator" .
+sc:WeatherCondition a owl:Class ; rdfs:label "Weather condition" .
+sc:FlightPhase a owl:Class ; rdfs:label "Flight phase" .
+sc:ContributingFactor a owl:Class ; rdfs:label "Contributing factor" .
+sc:RootCause a owl:Class ; rdfs:label "Root cause" .
+sc:CauseCategory a owl:Class ; rdfs:label "Cause category" .
+sc:HumanFactorCategory a owl:Class ; rdfs:subClassOf sc:CauseCategory ; rdfs:label "Human factor category" .
+sc:MechanicalFactorCategory a owl:Class ; rdfs:subClassOf sc:CauseCategory ; rdfs:label "Mechanical factor category" .
+sc:EnvironmentalFactorCategory a owl:Class ; rdfs:subClassOf sc:CauseCategory ; rdfs:label "Environmental factor category" .
+sc:PilotError a owl:Class ; rdfs:subClassOf sc:HumanFactorCategory ; rdfs:label "Pilot error" .
+sc:MaintenanceError a owl:Class ; rdfs:subClassOf sc:HumanFactorCategory ; rdfs:label "Maintenance error" .
+sc:MechanicalFailure a owl:Class ; rdfs:subClassOf sc:MechanicalFactorCategory ; rdfs:label "Mechanical failure" .
+sc:WeatherRelatedCause a owl:Class ; rdfs:subClassOf sc:EnvironmentalFactorCategory ; rdfs:label "Weather-related cause" .
+sc:Precaution a owl:Class ; rdfs:label "Precaution" .
+sc:InvestigationReport a owl:Class ; rdfs:label "Investigation report" .
+sc:Location a owl:Class ; rdfs:label "Location" .
+
+sc:hasAircraft a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:Aircraft ; owl:inverseOf sc:isInvolvedInAccident ; rdfs:label "has aircraft" .
+sc:isInvolvedInAccident a owl:ObjectProperty ; rdfs:domain sc:Aircraft ; rdfs:range sc:Accident ; rdfs:label "is involved in accident" .
+sc:operatedBy a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:Operator ; owl:inverseOf sc:operatesAccident ; rdfs:label "operated by" .
+sc:operatesAccident a owl:ObjectProperty ; rdfs:domain sc:Operator ; rdfs:range sc:Accident ; rdfs:label "operates accident" .
+sc:hasWeather a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:WeatherCondition ; rdfs:label "has weather condition" .
+sc:hasFlightPhase a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain sc:Accident ; rdfs:range sc:FlightPhase ; rdfs:label "has flight phase" .
+sc:hasFactor a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:ContributingFactor ; rdfs:label "has contributing factor" .
+sc:hasRootCause a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:RootCause ; rdfs:label "has root cause" .
+sc:hasCauseCategory a owl:ObjectProperty ; rdfs:domain sc:RootCause ; rdfs:range sc:CauseCategory ; rdfs:label "has reviewed cause category" .
+sc:hasPrecaution a owl:ObjectProperty ; rdfs:domain sc:CauseCategory ; rdfs:range sc:Precaution ; rdfs:label "has sourced precaution" .
+sc:documentedIn a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:InvestigationReport ; owl:inverseOf sc:documentsAccident ; rdfs:label "documented in" .
+sc:documentsAccident a owl:ObjectProperty ; rdfs:domain sc:InvestigationReport ; rdfs:range sc:Accident ; rdfs:label "documents accident" .
+sc:occurredAt a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:Location ; owl:inverseOf sc:hasAccidentAt ; rdfs:label "occurred at" .
+sc:hasAccidentAt a owl:ObjectProperty ; rdfs:domain sc:Location ; rdfs:range sc:Accident ; rdfs:label "has accident" .
+sc:relatedTo a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:domain sc:Accident ; rdfs:range sc:Accident ; rdfs:label "related to" .
+
+sc:ntsbId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain sc:Accident ; rdfs:range xsd:string ; rdfs:label "NTSB event identifier" .
+sc:eventDate a owl:DatatypeProperty ; rdfs:domain sc:Accident ; rdfs:range xsd:dateTime ; rdfs:label "event date" .
+sc:eventTypeCode a owl:DatatypeProperty ; rdfs:domain sc:Accident ; rdfs:range xsd:string ; rdfs:label "source event type code" .
+sc:reportType a owl:DatatypeProperty ; rdfs:domain sc:InvestigationReport ; rdfs:range xsd:string ; rdfs:label "source report type" .
+sc:make a owl:DatatypeProperty ; rdfs:domain sc:Aircraft ; rdfs:range xsd:string ; rdfs:label "aircraft make" .
+sc:model a owl:DatatypeProperty ; rdfs:domain sc:Aircraft ; rdfs:range xsd:string ; rdfs:label "aircraft model" .
+sc:weatherCode a owl:DatatypeProperty ; rdfs:domain sc:WeatherCondition ; rdfs:range xsd:string ; rdfs:label "source weather code" .
+sc:phaseName a owl:DatatypeProperty ; rdfs:domain sc:FlightPhase ; rdfs:range xsd:string ; rdfs:label "source flight phase" .
+sc:city a owl:DatatypeProperty ; rdfs:domain sc:Location ; rdfs:range xsd:string ; rdfs:label "city" .
+sc:state a owl:DatatypeProperty ; rdfs:domain sc:Location ; rdfs:range xsd:string ; rdfs:label "state or region" .
+sc:country a owl:DatatypeProperty ; rdfs:domain sc:Location ; rdfs:range xsd:string ; rdfs:label "country" .
+sc:fatalityCount a owl:DatatypeProperty ; rdfs:domain sc:Accident ; rdfs:range xsd:integer ; rdfs:label "fatality count" .
+sc:highestInjuryLevel a owl:DatatypeProperty ; rdfs:domain sc:Accident ; rdfs:range xsd:string ; rdfs:label "highest injury level" .
+sc:probableCauseText a owl:DatatypeProperty ; rdfs:domain sc:RootCause ; rdfs:range xsd:string ; rdfs:label "verbatim probable cause" .
+sc:findingText a owl:DatatypeProperty ; rdfs:domain sc:ContributingFactor ; rdfs:range xsd:string ; rdfs:label "verbatim finding" .
+sc:sourceUrl a owl:DatatypeProperty ; rdfs:range xsd:anyURI ; rdfs:label "source URL" .
+sc:reportSourceUrl a owl:DatatypeProperty ; rdfs:domain sc:InvestigationReport ; rdfs:range xsd:anyURI ; rdfs:label "source report URL" .
+sc:precautionSourceUrl a owl:DatatypeProperty ; rdfs:domain sc:Precaution ; rdfs:range xsd:anyURI ; rdfs:label "precaution source URL" .
+sc:sourceReportText a owl:DatatypeProperty ; rdfs:domain sc:InvestigationReport ; rdfs:range xsd:string ; rdfs:label "source report text" .
+sc:precautionText a owl:DatatypeProperty ; rdfs:domain sc:Precaution ; rdfs:range xsd:string ; rdfs:label "precaution text" .
+sc:sourceTitle a owl:DatatypeProperty ; rdfs:domain sc:Precaution ; rdfs:range xsd:string ; rdfs:label "precaution source title" .
+sc:recommendationId a owl:DatatypeProperty ; rdfs:domain sc:Precaution ; rdfs:range xsd:string ; rdfs:label "NTSB safety recommendation identifier" .
+sc:sourceSection a owl:DatatypeProperty ; rdfs:domain sc:Precaution ; rdfs:range xsd:string ; rdfs:label "precaution source section" .
+sc:sourceEvidenceNote a owl:DatatypeProperty ; rdfs:domain sc:Precaution ; rdfs:range xsd:string ; rdfs:label "source evidence note" .
+
+# --- Reasoning-enabling constructs (constraints and rules) ---
+[] a owl:AllDisjointClasses ; owl:members ( sc:HumanFactorCategory sc:MechanicalFactorCategory sc:EnvironmentalFactorCategory ) .
+[] a owl:AllDisjointClasses ; owl:members ( sc:Accident sc:Aircraft sc:Operator sc:Location sc:InvestigationReport sc:RootCause sc:Precaution sc:CauseCategory sc:FlightPhase sc:WeatherCondition sc:ContributingFactor ) .
+sc:Accident rdfs:subClassOf [ a owl:Restriction ; owl:onProperty sc:hasRootCause ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+sc:RootCause rdfs:subClassOf [ a owl:Restriction ; owl:onProperty sc:hasCauseCategory ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+
+sc:accidentCategory a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:CauseCategory ; rdfs:label "accident cause category" ;
+    owl:propertyChainAxiom ( sc:hasRootCause sc:hasCauseCategory ) .
+sc:suggestsPrecaution a owl:ObjectProperty ; rdfs:domain sc:Accident ; rdfs:range sc:Precaution ; rdfs:label "suggests precaution" ;
+    owl:propertyChainAxiom ( sc:hasRootCause sc:hasCauseCategory sc:hasPrecaution ) .
+
+sc:LandingIMCAccident a owl:Class ; rdfs:label "Landing accident in IMC" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( sc:Accident
+        [ a owl:Restriction ; owl:onProperty sc:hasFlightPhase ; owl:hasValue <https://w3id.org/skycause/flight-phase/landing> ]
+        [ a owl:Restriction ; owl:onProperty sc:hasWeather ; owl:hasValue <https://w3id.org/skycause/weather/imc> ] ) ] .
+sc:HumanFactorAccident a owl:Class ; rdfs:label "Accident with a human-factor cause" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( sc:Accident
+        [ a owl:Restriction ; owl:onProperty sc:accidentCategory ; owl:someValuesFrom sc:HumanFactorCategory ] ) ] .
+
+sc:hasPrecaution rdfs:comment "Links a cause category to general FAA guidance recorded in 03_Dataset/precautions_sourced.csv; not an accident-specific recommendation." .
+sc:hasCauseCategory rdfs:comment "Category assigned from the NTSB probable-cause text (draft by Claude, pending team sign-off); no keyword-only inference at query time." .

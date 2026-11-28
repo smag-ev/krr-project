@@ -1,0 +1,14 @@
+PREFIX sc: <https://w3id.org/skycause/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?category ?categoryLabel (COUNT(DISTINCT ?accident) AS ?fatalAccidentCount)
+WHERE {
+  ?accident a sc:Accident ;
+            sc:fatalityCount ?fatalities ;
+            sc:hasRootCause/sc:hasCauseCategory ?category .
+  ?category rdfs:label ?categoryLabel .
+  FILTER (?fatalities > 0)
+}
+GROUP BY ?category ?categoryLabel
+ORDER BY DESC(?fatalAccidentCount)
+LIMIT 5

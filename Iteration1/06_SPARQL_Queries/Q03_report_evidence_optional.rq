@@ -1,0 +1,14 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+SELECT ?ntsbId ?causeText ?finding ?reportType ?reportUrl
+WHERE {
+  ?accident a sc:Accident ;
+            sc:ntsbId ?ntsbId ;
+            sc:hasRootCause/sc:probableCauseText ?causeText ;
+            sc:documentedIn ?report .
+  ?report sc:reportType ?reportType .
+  OPTIONAL { ?report sc:reportSourceUrl ?reportUrl }
+  OPTIONAL { ?accident sc:hasFactor/sc:findingText ?finding }
+}
+ORDER BY ?ntsbId
+LIMIT 50

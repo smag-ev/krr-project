@@ -1,0 +1,3 @@
+category,categoryLabel,fatalAccidentCount
+https://w3id.org/skycause/cause-category/PilotError,PilotError,13
+https://w3id.org/skycause/cause-category/WeatherRelatedCause,WeatherRelatedCause,1

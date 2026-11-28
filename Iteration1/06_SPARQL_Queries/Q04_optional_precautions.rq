@@ -1,0 +1,18 @@
+PREFIX sc: <https://w3id.org/skycause/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?ntsbId ?categoryLabel ?precautionText ?sourceUrl
+WHERE {
+  ?accident a sc:Accident ;
+            sc:ntsbId ?ntsbId ;
+            sc:hasRootCause ?cause .
+  OPTIONAL {
+    ?cause sc:hasCauseCategory ?category .
+    ?category rdfs:label ?categoryLabel ;
+              sc:hasPrecaution ?precaution .
+    ?precaution sc:precautionText ?precautionText ;
+                sc:precautionSourceUrl ?sourceUrl .
+  }
+}
+ORDER BY ?ntsbId
+LIMIT 100

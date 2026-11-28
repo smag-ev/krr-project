@@ -1,0 +1,4 @@
+subject,inferredPredicate,object
+https://w3id.org/skycause/aircraft/ANC18LA058,https://w3id.org/skycause/isInvolvedInAccident,https://w3id.org/skycause/accident/ANC18LA058
+https://w3id.org/skycause/operator/Quicksilver-Air-Inc,https://w3id.org/skycause/operatesAccident,https://w3id.org/skycause/accident/ANC18LA058
+https://w3id.org/skycause/report/ANC18LA058,https://w3id.org/skycause/documentsAccident,https://w3id.org/skycause/accident/ANC18LA058
