@@ -1,0 +1,9 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+CONSTRUCT { ?accident1 sc:relatedTo ?accident2 }
+WHERE {
+  ?accident1 sc:hasRootCause/sc:hasCauseCategory ?category .
+  ?accident2 sc:hasRootCause/sc:hasCauseCategory ?category .
+  FILTER (?accident1 != ?accident2)
+  FILTER (STR(?accident1) < STR(?accident2))
+}

@@ -1,0 +1,16 @@
+PREFIX sc: <https://w3id.org/skycause/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?id1 ?id2 ?categoryLabel ?model1 ?model2
+WHERE {
+  ?accident1 sc:ntsbId ?id1 ;
+             sc:hasRootCause/sc:hasCauseCategory ?category .
+  ?accident2 sc:ntsbId ?id2 ;
+             sc:hasRootCause/sc:hasCauseCategory ?category .
+  ?category rdfs:label ?categoryLabel .
+  OPTIONAL { ?accident1 sc:hasAircraft/sc:model ?model1 }
+  OPTIONAL { ?accident2 sc:hasAircraft/sc:model ?model2 }
+  FILTER (STR(?id1) < STR(?id2))
+}
+ORDER BY ?categoryLabel ?id1
+LIMIT 100

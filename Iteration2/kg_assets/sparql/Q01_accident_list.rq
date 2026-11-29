@@ -1,0 +1,12 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+SELECT ?ntsbId ?date ?phase ?weather
+WHERE {
+  ?accident a sc:Accident ;
+            sc:ntsbId ?ntsbId .
+  OPTIONAL { ?accident sc:eventDate ?date }
+  OPTIONAL { ?accident sc:hasFlightPhase/sc:phaseName ?phase }
+  OPTIONAL { ?accident sc:hasWeather/sc:weatherCode ?weather }
+}
+ORDER BY ?ntsbId
+LIMIT 100

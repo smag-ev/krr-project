@@ -1,0 +1,25 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+SELECT ?subject ?inferredPredicate ?object
+WHERE {
+  {
+    ?subject sc:isInvolvedInAccident ?object .
+    BIND(sc:isInvolvedInAccident AS ?inferredPredicate)
+  }
+  UNION
+  {
+    ?subject sc:operatesAccident ?object .
+    BIND(sc:operatesAccident AS ?inferredPredicate)
+  }
+  UNION
+  {
+    ?subject sc:documentsAccident ?object .
+    BIND(sc:documentsAccident AS ?inferredPredicate)
+  }
+  UNION
+  {
+    ?subject sc:hasAccidentAt ?object .
+    BIND(sc:hasAccidentAt AS ?inferredPredicate)
+  }
+}
+LIMIT 20

@@ -1,0 +1,12 @@
+PREFIX sc: <https://w3id.org/skycause/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# Transitive property path (rdfs:subClassOf*): works on explicit data, no reasoner needed.
+SELECT ?broadCategory (COUNT(DISTINCT ?accident) AS ?accidentCount)
+WHERE {
+  VALUES ?broadCategory { sc:HumanFactorCategory sc:MechanicalFactorCategory sc:EnvironmentalFactorCategory }
+  ?accident sc:hasRootCause/sc:hasCauseCategory/rdf:type/rdfs:subClassOf* ?broadCategory .
+}
+GROUP BY ?broadCategory
+ORDER BY DESC(?accidentCount)

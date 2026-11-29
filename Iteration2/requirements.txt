@@ -1,0 +1,7 @@
+rdflib>=7.0.0
+owlrl>=7.1.2
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0
+streamlit>=1.38
+python-docx>=1.1

@@ -1,0 +1,11 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+SELECT ?subject ?inferredPredicate ?object
+WHERE {
+  VALUES (?subject ?inferredPredicate ?object) {
+    (<https://w3id.org/skycause/aircraft/ANC18LA058> sc:isInvolvedInAccident <https://w3id.org/skycause/accident/ANC18LA058>)
+    (<https://w3id.org/skycause/operator/Quicksilver-Air-Inc> sc:operatesAccident <https://w3id.org/skycause/accident/ANC18LA058>)
+    (<https://w3id.org/skycause/report/ANC18LA058> sc:documentsAccident <https://w3id.org/skycause/accident/ANC18LA058>)
+  }
+  ?subject ?inferredPredicate ?object .
+}

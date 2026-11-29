@@ -1,0 +1,13 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+SELECT ?ntsbId ?causeText ?reportUrl
+WHERE {
+  ?accident a sc:Accident ;
+            sc:ntsbId ?ntsbId ;
+            sc:hasFlightPhase/sc:phaseName ?phase ;
+            sc:hasWeather/sc:weatherCode ?weather ;
+            sc:hasRootCause/sc:probableCauseText ?causeText ;
+            sc:documentedIn/sc:reportSourceUrl ?reportUrl .
+  FILTER (?phase = "Landing" && ?weather = "IMC")
+}
+ORDER BY ?ntsbId

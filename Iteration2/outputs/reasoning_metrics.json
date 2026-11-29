@@ -1,0 +1,12 @@
+{
+  "training_triples": 1789,
+  "test_triples": 199,
+  "entities": 922,
+  "relations": 14,
+  "epochs": 20,
+  "dimension": 64,
+  "mrr": 0.1455017273358187,
+  "hits_at_1": 0.0829145728643216,
+  "hits_at_3": 0.16080402010050251,
+  "hits_at_10": 0.2814070351758794
+}

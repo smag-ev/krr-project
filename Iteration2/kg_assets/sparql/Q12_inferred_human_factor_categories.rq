@@ -1,0 +1,14 @@
+PREFIX sc: <https://w3id.org/skycause/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?ntsbId ?causeText ?category
+WHERE {
+  ?accident a sc:Accident ;
+            sc:ntsbId ?ntsbId ;
+            sc:hasRootCause ?cause .
+  ?cause sc:probableCauseText ?causeText ;
+        sc:hasCauseCategory ?category .
+  ?category a sc:HumanFactorCategory .
+}
+ORDER BY ?ntsbId
+LIMIT 100

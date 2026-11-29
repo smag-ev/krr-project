@@ -1,0 +1,10 @@
+PREFIX sc: <https://w3id.org/skycause/>
+
+SELECT ?phase (COUNT(DISTINCT ?accident) AS ?accidentCount)
+WHERE {
+  ?accident a sc:Accident ;
+            sc:hasFlightPhase ?phaseNode .
+  ?phaseNode sc:phaseName ?phase .
+}
+GROUP BY ?phase
+ORDER BY DESC(?accidentCount)
