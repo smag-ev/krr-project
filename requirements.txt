@@ -1,0 +1,8 @@
+﻿rdflib>=7.0.0
+owlrl>=6.0.2
+streamlit>=1.32.0
+openai>=1.14.0
+python-dotenv>=1.0.1
+pandas>=2.2.0
+numpy>=1.26.4
+scikit-learn>=1.4.0
